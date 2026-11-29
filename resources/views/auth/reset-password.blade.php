@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Atur Password Baru - AL-ABROR CBT')
+@section('title', 'Atur Password Baru - SMK IT AL-ABROR CBT')
 
 @section('content')
 <div class="container" style="max-width: 480px;">

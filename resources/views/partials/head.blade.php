@@ -3,7 +3,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
-        @yield('title', 'AL-ABROR CBT')
+        @yield('title', 'SMK IT AL-ABROR CBT')
     </title>
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
