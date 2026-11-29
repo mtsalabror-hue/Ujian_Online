@@ -40,12 +40,8 @@
                         <tr>
                             <th width="50" class="text-center">No</th>
                             <th>Nama Guru</th>
-                            <th>NIK</th>
                             <th>Mapel Diampu</th>
-                            <th class="text-center">Mapel Ada Soal</th>
                             <th class="text-center">Total Soal</th>
-                            <th class="text-center">Total Ujian</th>
-                            <th>Soal Terakhir</th>
                             <th class="text-center">Status Upload</th>
                         </tr>
                     </thead>
@@ -54,16 +50,8 @@
                         <tr>
                             <td class="text-center">{{ $loop->iteration + ($guru->currentPage() - 1) * $guru->perPage() }}</td>
                             <td>{{ $item->nama_guru }}</td>
-                            <td>{{ $item->nik ?? '-' }}</td>
                             <td>{{ $item->mataPelajaran->pluck('nama_mapel')->join(', ') ?: '-' }}</td>
-                            <td class="text-center">{{ $mapelAdaSoal[$item->id_guru] ?? 0 }} dari {{ $item->mataPelajaran->count() }}</td>
                             <td class="text-center">{{ $item->bank_soal_count }}</td>
-                            <td class="text-center">{{ $item->ujian_count }}</td>
-                            <td>
-                                {{ $item->soal_terakhir
-                                    ? \Illuminate\Support\Carbon::parse($item->soal_terakhir)->translatedFormat('d M Y H:i')
-                                    : '-' }}
-                            </td>
                             <td class="text-center">
                                 @if($item->bank_soal_count > 0)
                                 <span class="badge bg-success">Sudah Upload</span>
@@ -74,7 +62,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="9" class="text-center py-5 text-muted">
+                            <td colspan="5" class="text-center py-5 text-muted">
                                 <i class="bi bi-inbox fs-2 d-block mb-2"></i>
                                 Belum ada data guru.
                             </td>
