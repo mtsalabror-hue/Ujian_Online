@@ -49,7 +49,17 @@ class GuruController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nik'             => 'required|string|max:30|unique:guru,nik',
+            'nik'             => [
+                'required',
+                'string',
+                'max:30',
+                'unique:guru,nik',
+                // NIK dipakai sebagai username akun login (users.username
+                // itu unique). Tanpa aturan ini, NIK yang sudah dipakai
+                // sebagai username akun lain lolos validasi lalu
+                // User::create() melempar QueryException -> error 500.
+                Rule::unique('users', 'username'),
+            ],
             'nama_guru'       => 'required|string|max:100',
             'jenis_kelamin'   => 'required|in:L,P',
             'email'           => 'nullable|email|unique:guru,email',
@@ -124,6 +134,9 @@ class GuruController extends Controller
             'nik' => [
                 'required',
                 Rule::unique('guru', 'nik')->ignore($guru->id_guru, 'id_guru'),
+                // NIK dipakai sebagai username akun login (users.username
+                // itu unique) — cek juga di tabel users, bukan cuma guru.
+                Rule::unique('users', 'username')->ignore($guru->user_id),
             ],
 
             'nama_guru' => 'required|max:100',
@@ -168,11 +181,16 @@ class GuruController extends Controller
 
             // Username = NIK, password = NIK yang didaftarkan,
             // supaya login guru selalu sinkron dengan data guru.
-            $guru->user->update([
-                'username' => $request->nik,
-                'email'    => $request->email,
-                'password' => Hash::make($request->nik),
-            ]);
+            // Akun login bisa saja tidak ada (mis. guru lama yang
+            // user-nya terhapus) — jangan sampai edit guru jadi 500
+            // karena memanggil update() pada null.
+            if ($guru->user) {
+                $guru->user->update([
+                    'username' => $request->nik,
+                    'email'    => $request->email,
+                    'password' => Hash::make($request->nik),
+                ]);
+            }
         });
 
         return redirect()

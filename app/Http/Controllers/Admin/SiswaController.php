@@ -12,6 +12,7 @@ use App\Models\JawabanSiswa;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use App\Imports\SiswaImport;
 use Maatwebsite\Excel\Facades\Excel;
 use Dompdf\Dompdf;
@@ -67,7 +68,15 @@ class SiswaController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nis'            => 'required|unique:siswa,nis',
+            'nis'            => [
+                'required',
+                'unique:siswa,nis',
+                // NIS dipakai sebagai username akun login (users.username
+                // itu unique). Tanpa aturan ini, NIS yang sudah dipakai
+                // sebagai username akun lain lolos validasi lalu
+                // User::create() melempar QueryException -> error 500.
+                Rule::unique('users', 'username'),
+            ],
             'nisn'           => 'nullable|string|max:30',
             'nama_siswa'     => 'required|max:100',
             'id_kelas'       => 'required|exists:kelas,id_kelas',
@@ -134,7 +143,13 @@ class SiswaController extends Controller
     public function update(Request $request, Siswa $siswa)
     {
         $request->validate([
-            'nis'           => 'required|unique:siswa,nis,' . $siswa->id_siswa . ',id_siswa',
+            'nis'           => [
+                'required',
+                'unique:siswa,nis,' . $siswa->id_siswa . ',id_siswa',
+                // NIS dipakai sebagai username akun login (users.username
+                // itu unique) — cek juga di tabel users, bukan cuma siswa.
+                Rule::unique('users', 'username')->ignore($siswa->user_id),
+            ],
             'nisn'          => 'nullable|string|max:30',
             'nama_siswa'    => 'required|max:100',
             'id_kelas'      => 'required|exists:kelas,id_kelas',
@@ -154,10 +169,14 @@ class SiswaController extends Controller
 
             // Username = NIS, password = NISN (atau NIS kalau NISN kosong),
             // supaya kartu ujian selalu sinkron dengan akun login siswa.
-            $siswa->user->update([
-                'username' => $request->nis,
-                'password' => Hash::make(!empty($request->nisn) ? $request->nisn : $request->nis),
-            ]);
+            // Akun login bisa saja tidak ada — jangan sampai edit siswa
+            // jadi 500 karena memanggil update() pada null.
+            if ($siswa->user) {
+                $siswa->user->update([
+                    'username' => $request->nis,
+                    'password' => Hash::make(!empty($request->nisn) ? $request->nisn : $request->nis),
+                ]);
+            }
 
             $siswa->update([
                 'nis'           => $request->nis,
