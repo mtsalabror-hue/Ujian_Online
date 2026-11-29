@@ -12,8 +12,10 @@ class MataPelajaranSeeder extends Seeder
      * Idempotent — aman dijalankan berulang (updateOrCreate by kode_mapel).
      *
      * Sumber: tabel yang dikirim pengguna 29 Nov 2026 (21 mapel unik:
-     * X 17 mapel, XI/XII masing-masing 13 mapel) + 10 mapel tambahan
-     * yang disetujui pengguna di hari yang sama.
+     * X 17 mapel, XI/XII masing-masing 13 mapel) + 2 mapel tambahan
+     * yang disetujui pengguna di hari yang sama (Informatika dan
+     * Bahasa Arab). IPAS dan PKL sampai bawah sudah dihapus atas
+     * permintaan pengguna, jadi tidak di-seed.
      *
      * Catatan:
      * - "SIDIG" di tabel pengguna dibaca sebagai SIMDIG
@@ -51,17 +53,9 @@ class MataPelajaranSeeder extends Seeder
             ['kode_mapel' => 'ASJ',      'nama_mapel' => 'Administrasi Sistem Jaringan'],
             ['kode_mapel' => 'TAFSIR',   'nama_mapel' => 'Tafsir'],
             ['kode_mapel' => 'PJOK',     'nama_mapel' => 'Pendidikan Jasmani Olahraga dan Kesehatan'],
-            // Tambahan yang disetujui pengguna 29 Nov 2026 (10 mapel)
+            // Tambahan yang disetujui pengguna 29 Nov 2026 (2 mapel)
             ['kode_mapel' => 'INF',      'nama_mapel' => 'Informatika'],
-            ['kode_mapel' => 'IPAS',     'nama_mapel' => 'Projek IPAS'],
             ['kode_mapel' => 'BAR',      'nama_mapel' => 'Bahasa Arab'],
-            ['kode_mapel' => 'PKL',      'nama_mapel' => 'Praktik Kerja Lapangan'],
-            ['kode_mapel' => 'BD',       'nama_mapel' => 'Basis Data'],
-            ['kode_mapel' => 'SOJ',      'nama_mapel' => 'Sistem Operasi Jaringan'],
-            ['kode_mapel' => 'PWEB',     'nama_mapel' => 'Pemrograman Web'],
-            ['kode_mapel' => 'KJ',       'nama_mapel' => 'Keamanan Jaringan'],
-            ['kode_mapel' => 'IOT',      'nama_mapel' => 'Internet of Things'],
-            ['kode_mapel' => 'KAWAN',    'nama_mapel' => 'Komputasi Awan'],
         ];
 
         foreach ($mapel as $row) {
