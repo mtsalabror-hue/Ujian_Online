@@ -15,9 +15,10 @@ class MataPelajaranSeeder extends Seeder
      * X 17 mapel, XI/XII masing-masing 13 mapel) + 2 mapel tambahan
      * yang disetujui pengguna di hari yang sama (Informatika dan
      * Bahasa Arab). Per 29 Nov 2026 malam: FSK (Fisika) dihapus dan
-     * diganti IPAS (Ilmu Pengetahuan Alam dan Sosial, mencakup
-     * Kimia, Fisika, Biologi) atas permintaan pengguna; PKL sampai
-     * bawah tetap tidak di-seed.
+     * diganti IPAS atas permintaan pengguna. IPAS di sini BUKAN
+     * "Ilmu Pengetahuan Alam dan Sosial", melainkan gabungan
+     * Kimia, Fisika dan Biologi; PKL sampai bawah tetap
+     * tidak di-seed.
      *
      * Catatan:
      * - "SIDIG" di tabel pengguna dibaca sebagai SIMDIG
@@ -43,7 +44,7 @@ class MataPelajaranSeeder extends Seeder
             ['kode_mapel' => 'BDA',      'nama_mapel' => 'Bahasa Sunda'],
             ['kode_mapel' => 'SIMDIG',   'nama_mapel' => 'Simulasi dan Komunikasi Digital'],
             ['kode_mapel' => 'BIG',      'nama_mapel' => 'Bahasa Inggris'],
-            ['kode_mapel' => 'IPAS',     'nama_mapel' => 'Ilmu Pengetahuan Alam dan Sosial'],
+            ['kode_mapel' => 'IPAS',     'nama_mapel' => 'Kimia, Fisika dan Biologi'],
             ['kode_mapel' => 'SEJ',      'nama_mapel' => 'Sejarah Indonesia'],
             ['kode_mapel' => 'SISKOM',   'nama_mapel' => 'Sistem Komputer'],
             ['kode_mapel' => 'DDG',      'nama_mapel' => 'Dasar-Dasar Teknik Komputer dan Jaringan'],
