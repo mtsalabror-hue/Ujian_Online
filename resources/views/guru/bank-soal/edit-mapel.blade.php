@@ -108,7 +108,7 @@
                 @if($item->jenis_soal === 'pilihan_ganda')
                 <div class="card bg-light border-0 mb-3 p-3">
                     <label class="form-label fw-semibold mb-3"><i class="bi bi-list-check me-1"></i> Pilihan Jawaban</label>
-                    @foreach(['a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D'] as $key => $label)
+                    @foreach(['a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D', 'e' => 'E'] as $key => $label)
                     <div class="mb-2 input-group">
                         <span class="input-group-text fw-bold bg-white">{{ $label }}</span>
                         <input type="text" name="soal[{{ $item->id_soal }}][opsi_{{ $key }}]"
@@ -118,7 +118,7 @@
                     <div class="mt-3">
                         <label class="form-label fw-semibold">Jawaban Benar</label>
                         <select name="soal[{{ $item->id_soal }}][jawaban_benar]" class="form-select">
-                            @foreach(['A','B','C','D'] as $opt)
+                            @foreach(['A','B','C','D','E'] as $opt)
                             <option value="{{ $opt }}"
                                 {{ old("soal.{$item->id_soal}.jawaban_benar", $item->jawaban_benar) == $opt ? 'selected' : '' }}>
                                 Opsi {{ $opt }}

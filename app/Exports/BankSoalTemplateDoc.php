@@ -22,7 +22,7 @@ use PhpOffice\PhpWord\SimpleType\Jc;
  *  TEMPLATE BANK SOAL (rata tengah)
  *  KELAS: VII
  *  MATA PELAJARAN: Matematika
- *  A. PILIHAN GANDA        -> pertanyaan (+gambar), opsi A-D, lalu "Jawaban: X | Bobot: N"
+ *  A. PILIHAN GANDA        -> pertanyaan (+gambar), opsi A-E, lalu "Jawaban: X | Bobot: N"
  *  B. BENAR / SALAH        -> pertanyaan, lalu "Jawaban: Benar/Salah | Bobot: N"
  *  C. ESSAY                -> pertanyaan (+tabel), lalu "Jawaban: kunci" dan "Bobot: N"
  */
@@ -317,6 +317,7 @@ class BankSoalTemplateDoc
         $section->addText('B. Five desk');
         $section->addText('C. Two desks');
         $section->addText('D. One desk');
+        $section->addText('E. Three desks');
         $section->addText('Jawaban: A | Bobot: 10');
         $section->addTextBreak();
 

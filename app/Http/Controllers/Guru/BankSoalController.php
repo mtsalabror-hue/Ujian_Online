@@ -113,6 +113,7 @@ class BankSoalController extends Controller
         $opsiB = null;
         $opsiC = null;
         $opsiD = null;
+        $opsiE = null;
         $jawabanBenar = null;
 
         if ($jenisSoal === 'pilihan_ganda') {
@@ -121,12 +122,14 @@ class BankSoalController extends Controller
                 'opsi_b' => 'required|string',
                 'opsi_c' => 'required|string',
                 'opsi_d' => 'required|string',
-                'jawaban_benar' => 'required|in:A,B,C,D',
+                'opsi_e' => 'nullable|string',
+                'jawaban_benar' => 'required|in:A,B,C,D,E',
             ]);
             $opsiA = $request->opsi_a;
             $opsiB = $request->opsi_b;
             $opsiC = $request->opsi_c;
             $opsiD = $request->opsi_d;
+            $opsiE = $request->opsi_e;
             $jawabanBenar = $request->jawaban_benar;
         } elseif ($jenisSoal === 'benar_salah') {
             $request->validate([
@@ -157,6 +160,7 @@ class BankSoalController extends Controller
             'opsi_b' => $opsiB,
             'opsi_c' => $opsiC,
             'opsi_d' => $opsiD,
+            'opsi_e' => $opsiE,
             'jawaban_benar' => $jawabanBenar,
             'bobot' => $request->bobot,
         ]);
@@ -267,6 +271,7 @@ class BankSoalController extends Controller
         $opsiB = null;
         $opsiC = null;
         $opsiD = null;
+        $opsiE = null;
         $jawabanBenar = null;
 
         if ($jenisSoal === 'pilihan_ganda') {
@@ -275,12 +280,14 @@ class BankSoalController extends Controller
                 'opsi_b' => 'required|string',
                 'opsi_c' => 'required|string',
                 'opsi_d' => 'required|string',
-                'jawaban_benar' => 'required|in:A,B,C,D',
+                'opsi_e' => 'nullable|string',
+                'jawaban_benar' => 'required|in:A,B,C,D,E',
             ]);
             $opsiA = $request->opsi_a;
             $opsiB = $request->opsi_b;
             $opsiC = $request->opsi_c;
             $opsiD = $request->opsi_d;
+            $opsiE = $request->opsi_e;
             $jawabanBenar = $request->jawaban_benar;
         } elseif ($jenisSoal === 'benar_salah') {
             $request->validate([
@@ -302,6 +309,7 @@ class BankSoalController extends Controller
             'opsi_b' => $opsiB,
             'opsi_c' => $opsiC,
             'opsi_d' => $opsiD,
+            'opsi_e' => $opsiE,
             'jawaban_benar' => $jawabanBenar,
             'bobot' => $request->bobot,
         ]);
@@ -396,6 +404,7 @@ class BankSoalController extends Controller
             $opsiB = null;
             $opsiC = null;
             $opsiD = null;
+            $opsiE = null;
             $jawabanBenar = null;
 
             if ($jenisSoal === 'pilihan_ganda') {
@@ -403,6 +412,7 @@ class BankSoalController extends Controller
                 $opsiB = $data['opsi_b'] ?? null;
                 $opsiC = $data['opsi_c'] ?? null;
                 $opsiD = $data['opsi_d'] ?? null;
+                $opsiE = $data['opsi_e'] ?? null;
                 $jawabanBenar = $data['jawaban_benar'] ?? null;
             } elseif ($jenisSoal === 'benar_salah') {
                 $opsiA = 'Benar';
@@ -419,6 +429,7 @@ class BankSoalController extends Controller
                 'opsi_b' => $opsiB,
                 'opsi_c' => $opsiC,
                 'opsi_d' => $opsiD,
+                'opsi_e' => $opsiE,
                 'jawaban_benar' => $jawabanBenar,
                 'bobot' => $data['bobot'],
             ]);
@@ -558,7 +569,7 @@ class BankSoalController extends Controller
             $section->addText(html_entity_decode(strip_tags($soal->pertanyaan ?? '')));
 
             if ($soal->jenis_soal === 'pilihan_ganda') {
-                foreach (['a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D'] as $key => $huruf) {
+                foreach (['a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D', 'e' => 'E'] as $key => $huruf) {
                     $opsi = $soal->{'opsi_' . $key};
                     if ($opsi === null || $opsi === '') {
                         continue;
@@ -678,7 +689,10 @@ class BankSoalController extends Controller
                 $opsiB = trim((string) ($soal['opsi_b'] ?? ''));
                 $opsiC = trim((string) ($soal['opsi_c'] ?? ''));
                 $opsiD = trim((string) ($soal['opsi_d'] ?? ''));
-                if ($opsiA === '' || $opsiB === '' || $opsiC === '' || $opsiD === '' || !in_array(strtoupper($jawabanBenar), ['A', 'B', 'C', 'D'])) {
+                // Opsi E boleh kosong (soal lama A-D tetap valid); tapi
+                // jawaban E hanya valid bila opsi E terisi.
+                $opsiE = trim((string) ($soal['opsi_e'] ?? ''));
+                if ($opsiA === '' || $opsiB === '' || $opsiC === '' || $opsiD === '' || !in_array(strtoupper($jawabanBenar), ['A', 'B', 'C', 'D', 'E']) || (strtoupper($jawabanBenar) === 'E' && $opsiE === '')) {
                     $skipped++;
                     continue;
                 }
@@ -726,6 +740,7 @@ class BankSoalController extends Controller
             $opsiBData = $jenisSoal === 'pilihan_ganda' ? ($soal['opsi_b'] ?? null) : null;
             $opsiCData = $jenisSoal === 'pilihan_ganda' ? ($soal['opsi_c'] ?? null) : null;
             $opsiDData = $jenisSoal === 'pilihan_ganda' ? ($soal['opsi_d'] ?? null) : null;
+            $opsiEData = $jenisSoal === 'pilihan_ganda' ? ($soal['opsi_e'] ?? null) : null;
 
             if ($jenisSoal === 'benar_salah') {
                 // Opsi mengikuti format yang dipakai guru (diisi parser dari
@@ -745,6 +760,7 @@ class BankSoalController extends Controller
                 'opsi_b'        => $opsiBData,
                 'opsi_c'        => $opsiCData,
                 'opsi_d'        => $opsiDData,
+                'opsi_e'        => $opsiEData,
                 'jawaban_benar' => $jawabanBenar,
                 'bobot'         => $bobot,
             ]);

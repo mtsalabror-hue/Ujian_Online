@@ -77,7 +77,7 @@
                         {{-- Pilihan Ganda --}}
                         @if($item->jenis_soal === 'pilihan_ganda')
                         <div class="d-flex flex-column gap-2 mb-3">
-                            @foreach(['a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D'] as $k => $lbl)
+                            @foreach(['a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D', 'e' => 'E'] as $k => $lbl)
                             @php $optText = $item->{'opsi_'.$k}; @endphp
                             @if(!empty($optText))
                             <label class="pilihan-label d-flex align-items-center p-3 rounded border cursor-pointer {{ strtoupper($savedAns) === $lbl ? 'border-success bg-success bg-opacity-10' : '' }}"

@@ -30,6 +30,7 @@ use PhpOffice\PhpWord\IOFactory;
  *  B. opsi b
  *  C. opsi c
  *  D. opsi d
+ *  E. opsi e
  *  Jawaban: B
  *  B. BENAR / SALAH
  *  <pertanyaan>

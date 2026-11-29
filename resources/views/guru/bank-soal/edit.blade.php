@@ -99,7 +99,7 @@
                         <label class="form-label fw-semibold mb-3">
                             <i class="bi bi-list-check me-1"></i> Pilihan Jawaban <span class="text-danger">*</span>
                         </label>
-                        @foreach(['a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D'] as $key => $label)
+                        @foreach(['a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D', 'e' => 'E'] as $key => $label)
                         <div class="mb-3">
                             <span class="fw-bold d-inline-block mb-1">Opsi {{ $label }}</span>
                             <textarea name="opsi_{{ $key }}" class="form-control summernote-opsi summernote"
@@ -114,7 +114,7 @@
                             <label class="form-label fw-semibold">Jawaban Benar <span class="text-danger">*</span></label>
                             <select name="jawaban_benar" class="form-select @error('jawaban_benar') is-invalid @enderror">
                                 <option value="">-- Pilih Jawaban Benar --</option>
-                                @foreach(['A','B','C','D'] as $opt)
+                                @foreach(['A','B','C','D','E'] as $opt)
                                 <option value="{{ $opt }}"
                                     {{ old('jawaban_benar', $bankSoal->jawaban_benar) == $opt ? 'selected' : '' }}>
                                     Opsi {{ $opt }}

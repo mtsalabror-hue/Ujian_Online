@@ -53,7 +53,8 @@
                     @if($bankSoal->jenis_soal === 'pilihan_ganda')
                     <label class="form-label text-muted small">PILIHAN JAWABAN</label>
                     <div class="d-flex flex-column gap-2 mb-4">
-                        @foreach(['A' => $bankSoal->opsi_a, 'B' => $bankSoal->opsi_b, 'C' => $bankSoal->opsi_c, 'D' => $bankSoal->opsi_d] as $opt => $text)
+                        @foreach(['A' => $bankSoal->opsi_a, 'B' => $bankSoal->opsi_b, 'C' => $bankSoal->opsi_c, 'D' => $bankSoal->opsi_d, 'E' => $bankSoal->opsi_e] as $opt => $text)
+                        @if(!empty($text))
                         @php $isCorrect = strtoupper($bankSoal->jawaban_benar) === $opt; @endphp
                         <div class="d-flex align-items-start p-3 rounded border
                                 {{ $isCorrect ? 'border-success bg-success bg-opacity-10' : 'border-light bg-white' }}">
@@ -69,6 +70,7 @@
                             </span>
                             @endif
                         </div>
+                        @endif
                         @endforeach
                     </div>
 

@@ -67,7 +67,7 @@
                                     <span class="badge bg-primary">Pilihan Ganda</span>
                                     <small class="text-muted d-block mt-1">
                                         A. {!! $item->opsi_a !!} | B. {!! $item->opsi_b !!} |
-                                        C. {!! $item->opsi_c !!} | D. {!! $item->opsi_d !!}
+                                        C. {!! $item->opsi_c !!} | D. {!! $item->opsi_d !!}@if(!empty($item->opsi_e)) | E. {!! $item->opsi_e !!}@endif
                                     </small>
                                     <small class="text-success d-block">Kunci: {{ $item->jawaban_benar }}</small>
                                     @elseif($item->jenis_soal === 'benar_salah')
