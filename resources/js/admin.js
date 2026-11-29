@@ -1,74 +1,12 @@
-document.addEventListener("DOMContentLoaded", () => {
-
-    document.querySelectorAll(".dropdown-btn").forEach(button => {
-
-        button.addEventListener("click", function (e) {
-
-            e.preventDefault();
-
-            const submenu = this.nextElementSibling;
-
-            submenu.classList.toggle("show");
-
-        });
-
-    });
-
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const toggle = document.getElementById("toggleSidebar");
-
-    const sidebar = document.querySelector(".sidebar");
-
-    if (toggle && sidebar) {
-
-        const mobileQuery = window.matchMedia("(max-width: 991.98px)");
-
-        let backdrop = document.querySelector(".sidebar-backdrop");
-
-        if (!backdrop) {
-
-            backdrop = document.createElement("div");
-
-            backdrop.className = "sidebar-backdrop";
-
-            document.body.appendChild(backdrop);
-
-        }
-
-        const closeDrawer = () => {
-            sidebar.classList.remove("mobile-open");
-            backdrop.classList.remove("show");
-        };
-
-        toggle.addEventListener("click", () => {
-
-            if (mobileQuery.matches) {
-
-                sidebar.classList.toggle("mobile-open");
-
-                const open = sidebar.classList.contains("mobile-open");
-
-                backdrop.classList.toggle("show", open);
-
-            } else {
-
-                sidebar.classList.toggle("hide");
-
-            }
-
-        });
-
-        backdrop.addEventListener("click", closeDrawer);
-
-        window.addEventListener("resize", () => {
-            if (!mobileQuery.matches) {
-                closeDrawer();
-            }
-        });
-
-    }
-
-});
+// Handler dropdown sidebar (.dropdown-btn) dan tombol hamburger
+// (#toggleSidebar / [data-sidebar-toggle]) TIDAK ada di file ini lagi.
+//
+// Satu-satunya handler yang aktif ada di
+// resources/views/partials/scripts.blade.php (jQuery):
+// - klik .dropdown-btn -> toggle .submenu.show + putar panah
+// - klik #toggleSidebar / [data-sidebar-toggle] -> buka/tutup sidebar
+// - klik menu di dalam drawer HP -> tutup drawer
+//
+// Jangan tambah handler yang sama di sini: dua handler yang men-toggle
+// class yang sama dalam satu klik akan saling membatalkan (buka lalu
+// langsung tutup lagi), itulah yang membuat Data Master tidak bisa diklik.
