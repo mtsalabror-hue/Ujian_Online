@@ -290,22 +290,6 @@
 
                 <hr>
 
-                <div class="alert alert-info">
-
-                    <strong>Informasi Akun Login</strong>
-
-                    <ul class="mb-0 mt-2">
-
-                        <li>Username akan menggunakan <strong>NIK</strong>.</li>
-
-                        <li>Password default adalah <strong>NIK</strong> guru (sama dengan username).</li>
-
-                        <li>Role otomatis menjadi <strong>Guru</strong>.</li>
-
-                    </ul>
-
-                </div>
-
                 <div class="text-end">
 
                     <button type="reset" class="btn btn-warning">

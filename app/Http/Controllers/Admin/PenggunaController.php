@@ -19,11 +19,14 @@ class PenggunaController extends Controller
         $keyword = $request->keyword;
         $role = $request->role;
 
-        $users = User::when($keyword, function ($query) use ($keyword) {
+        $users = User::with(['guru', 'siswa'])
+            ->when($keyword, function ($query) use ($keyword) {
 
-            $query->where('username', 'like', "%{$keyword}%")
-                ->orWhere('role', 'like', "%{$keyword}%");
-        })
+                $query->where('username', 'like', "%{$keyword}%")
+                    ->orWhere('role', 'like', "%{$keyword}%")
+                    ->orWhereHas('guru', fn ($q) => $q->where('nama_guru', 'like', "%{$keyword}%"))
+                    ->orWhereHas('siswa', fn ($q) => $q->where('nama_siswa', 'like', "%{$keyword}%"));
+            })
             ->when($role, function ($query) use ($role) {
                 $query->where('role', $role);
             })

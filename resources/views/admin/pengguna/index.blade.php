@@ -38,7 +38,7 @@
             <form action="{{ route('admin.pengguna.index') }}" method="GET" class="row g-2 align-items-end">
                 <div class="col-md-4">
                     <input type="text" class="form-control" name="keyword"
-                        placeholder="Cari username..." value="{{ request('keyword') }}">
+                        placeholder="Cari nama..." value="{{ request('keyword') }}">
                 </div>
                 <div class="col-md-3">
                     <select name="role" class="form-select">
@@ -60,7 +60,7 @@
                     <thead class="table-dark">
                         <tr>
                             <th width="50" class="text-center">No</th>
-                            <th>Username</th>
+                            <th>Nama</th>
                             <th>Role</th>
                             <th class="text-center">Status</th>
                             <th>Dibuat</th>
@@ -71,7 +71,7 @@
                         @forelse($users as $item)
                         <tr>
                             <td class="text-center">{{ $users->firstItem() + $loop->index }}</td>
-                            <td><strong>{{ $item->username }}</strong></td>
+                            <td><strong>{{ $item->guru?->nama_guru ?? $item->siswa?->nama_siswa ?? $item->username }}</strong></td>
                             <td>
                                 @if($item->role == 'admin')
                                 <span class="badge bg-danger">Admin</span>

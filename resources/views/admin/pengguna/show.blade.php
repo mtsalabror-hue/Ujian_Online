@@ -19,8 +19,8 @@
             <div class="table-responsive">
                 <table class="table table-bordered align-middle">
                 <tr>
-                    <th width="220">Username</th>
-                    <td><strong>{{ $user->username }}</strong></td>
+                    <th width="220">Nama</th>
+                    <td><strong>{{ $user->guru?->nama_guru ?? $user->siswa?->nama_siswa ?? $user->username }}</strong></td>
                 </tr>
                 <tr>
                     <th>Role</th>
