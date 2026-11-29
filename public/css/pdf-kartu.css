@@ -1,5 +1,5 @@
 @page {
-    size: A4 portrait;
+    size: 210mm 330mm; /* F4 portrait */
     margin: 8mm 8mm;
 }
 

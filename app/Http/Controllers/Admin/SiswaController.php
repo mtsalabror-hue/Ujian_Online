@@ -378,7 +378,9 @@ class SiswaController extends Controller
 
         $dompdf = new Dompdf($options);
         $dompdf->loadHtml($html);
-        $dompdf->setPaper('A4', 'portrait');
+        // Kertas F4 (210 x 330 mm) = 595.28 x 935.43 pt; Dompdf tidak punya
+        // nama ukuran F4, jadi dipakai ukuran custom dalam satuan point.
+        $dompdf->setPaper([0, 0, 595.28, 935.43], 'portrait');
         $dompdf->render();
 
         $filename = 'Kartu_Ujian_Siswa_' . date('Ymd_His') . '.pdf';

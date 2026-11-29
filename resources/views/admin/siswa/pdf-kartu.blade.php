@@ -11,7 +11,9 @@
 
 <body>
     @php
-    $chunks = $siswa->chunk(6);
+    // 8 kartu per halaman F4 (2 kolom x 4 baris); tinggi kartu ~66 mm,
+    // 4 baris + jeda muat di tinggi isi F4 (314 mm).
+    $chunks = $siswa->chunk(8);
     @endphp
 
     @forelse($chunks as $pageIndex => $pageSiswa)
