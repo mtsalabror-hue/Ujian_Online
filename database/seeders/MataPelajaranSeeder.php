@@ -39,7 +39,7 @@ class MataPelajaranSeeder extends Seeder
             ['kode_mapel' => 'BDA',      'nama_mapel' => 'Bahasa Sunda'],
             ['kode_mapel' => 'SIMDIG',   'nama_mapel' => 'Simulasi dan Komunikasi Digital'],
             ['kode_mapel' => 'BIG',      'nama_mapel' => 'Bahasa Inggris'],
-            ['kode_mapel' => 'FSK',      'nama_mapel' => 'Fisika / Kimia'],
+            ['kode_mapel' => 'FSK',      'nama_mapel' => 'Fisika'],
             ['kode_mapel' => 'SEJ',      'nama_mapel' => 'Sejarah Indonesia'],
             ['kode_mapel' => 'SISKOM',   'nama_mapel' => 'Sistem Komputer'],
             ['kode_mapel' => 'DDG',      'nama_mapel' => 'Dasar-Dasar Teknik Komputer dan Jaringan'],
