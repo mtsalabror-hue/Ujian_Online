@@ -50,13 +50,38 @@
                         <tr>
                             <td class="text-center">{{ $loop->iteration + ($guru->currentPage() - 1) * $guru->perPage() }}</td>
                             <td>{{ $item->nama_guru }}</td>
-                            <td>{{ $item->mataPelajaran->pluck('nama_mapel')->join(', ') ?: '-' }}</td>
+                            <td>{{ $item->mataPelajaran->pluck('kode_mapel')->join(', ') ?: '-' }}</td>
                             <td class="text-center">{{ $item->bank_soal_count }}</td>
                             <td class="text-center">
-                                @if($item->bank_soal_count > 0)
+                                @php
+                                    // Status dihitung PER MAPEL, bukan per total soal:
+                                    // hijau hanya bila SEMUA mapel yang diampu sudah ada soalnya,
+                                    // kuning bila baru SEBAGIAN mapel yang ada soalnya.
+                                    $mapelIds = $item->mataPelajaran->pluck('id_mapel')->all();
+                                    $jumlahMapel = count($mapelIds);
+                                    $mapelDenganSoal = collect($mapelIds)
+                                        ->filter(fn ($idMapel) => ($soalPerMapel[$item->id_guru][$idMapel] ?? 0) > 0)
+                                        ->count();
+                                    if ($jumlahMapel === 0) {
+                                        // Guru tanpa mapel: pakai aturan lama (ada soal = sudah).
+                                        $statusUpload = $item->bank_soal_count > 0 ? 'lengkap' : 'belum';
+                                    } elseif ($mapelDenganSoal === $jumlahMapel) {
+                                        $statusUpload = 'lengkap';
+                                    } elseif ($mapelDenganSoal > 0) {
+                                        $statusUpload = 'sebagian';
+                                    } else {
+                                        $statusUpload = 'belum';
+                                    }
+                                @endphp
+                                @if($statusUpload === 'lengkap')
                                 <span class="badge bg-success">Sudah Upload</span>
+                                @elseif($statusUpload === 'sebagian')
+                                <span class="badge bg-warning text-dark">Sebagian Upload</span>
                                 @else
                                 <span class="badge bg-secondary">Belum Upload</span>
+                                @endif
+                                @if($jumlahMapel > 0)
+                                <small class="text-muted d-block mt-1">{{ $mapelDenganSoal }} dari {{ $jumlahMapel }} mapel</small>
                                 @endif
                             </td>
                         </tr>
